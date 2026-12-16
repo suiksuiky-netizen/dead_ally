@@ -1,3 +1,13 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+/rust/target/
+/native/*.so
+/build/
+/web/node_modules/
+/web/dist/
+.vscode/*
+!.vscode/tasks.json
+!.vscode/.gdignore
+/native/*.so.tmp

@@ -1,0 +1,45 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Linux debug",
+            "type": "process",
+            "command": "${workspaceFolder}/build-linux.sh",
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": []
+        },
+        {
+            "label": "Linux release",
+            "type": "process",
+            "command": "${workspaceFolder}/build-linux.sh",
+            "args": ["release"],
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "Test Rust core",
+            "type": "process",
+            "command": "cargo",
+            "args": ["test", "--locked", "--manifest-path", "rust/Cargo.toml", "-p", "dead-ally-core"],
+            "group": "test",
+            "problemMatcher": []
+        },
+        {
+            "label": "Import Godot project",
+            "dependsOn": "Linux debug",
+            "type": "process",
+            "command": "godot",
+            "args": ["--headless", "--xr-mode", "off", "--import"],
+            "problemMatcher": []
+        },
+        {
+            "label": "Test Godot extension",
+            "dependsOn": "Import Godot project",
+            "type": "process",
+            "command": "godot",
+            "args": ["--headless", "--xr-mode", "off", "--script", "tests/extension_smoke.gd"],
+            "group": "test",
+            "problemMatcher": []
+        }
+    ]
+}

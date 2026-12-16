@@ -1,5 +1,7 @@
 #![forbid(unsafe_code)]
 
+pub mod locomotion;
+
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 #[cfg(test)]

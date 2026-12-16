@@ -1,0 +1,233 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://xr/xr_player.tscn" id="1"]
+
+[sub_resource type="Environment" id="RoomLight"]
+ambient_light_source = 2
+ambient_light_color = Color(0.8, 0.9, 1, 1)
+ambient_light_energy = 0.48
+
+[sub_resource type="BoxMesh" id="Box"]
+
+[sub_resource type="SphereMesh" id="Sphere"]
+
+[sub_resource type="CylinderMesh" id="Cylinder"]
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Floor"]
+albedo_color = Color(0.22, 0.27, 0.35, 1)
+
+[sub_resource type="StandardMaterial3D" id="Wall"]
+albedo_color = Color(0.65, 0.72, 0.8, 1)
+
+[sub_resource type="StandardMaterial3D" id="Blue"]
+albedo_color = Color(0.04, 0.44, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Red"]
+albedo_color = Color(0.98, 0.14, 0.08, 1)
+
+[sub_resource type="StandardMaterial3D" id="Gold"]
+albedo_color = Color(1, 0.68, 0.04, 1)
+
+[sub_resource type="StandardMaterial3D" id="Stripe"]
+albedo_color = Color(0.46, 0.56, 0.66, 1)
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(10, 0.1, 10)
+
+[sub_resource type="BoxShape3D" id="NorthShape"]
+size = Vector3(10, 3.2, 0.1)
+
+[sub_resource type="BoxShape3D" id="SouthShape"]
+size = Vector3(10, 3.2, 0.1)
+
+[sub_resource type="BoxShape3D" id="WestShape"]
+size = Vector3(0.1, 3.2, 10)
+
+[sub_resource type="BoxShape3D" id="EastShape"]
+size = Vector3(0.1, 3.2, 10)
+
+[sub_resource type="BoxShape3D" id="CubeShape"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="CylinderShape3D" id="ColumnShape"]
+radius = 0.35
+height = 1.5
+
+[sub_resource type="SphereShape3D" id="BallShape"]
+radius = 0.45
+
+[sub_resource type="BoxShape3D" id="TableShape"]
+size = Vector3(1.4, 0.9, 0.55)
+
+[sub_resource type="BoxShape3D" id="BlockShape"]
+size = Vector3(0.16, 0.16, 0.16)
+
+[sub_resource type="BoxMesh" id="BlockMesh"]
+size = Vector3(0.16, 0.16, 0.16)
+
+[node name="TestRoom" type="Node3D"]
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("RoomLight")
+
+[node name="Light" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-58, -35, 0)
+shadow_enabled = true
+
+[node name="XRPlayer" parent="." instance=ExtResource("1")]
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.05, 0)
+scale = Vector3(10, 0.1, 10)
+mesh = SubResource("Box")
+material_override = SubResource("Floor")
+
+[node name="North" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.6, -5.05)
+scale = Vector3(10, 3.2, 0.1)
+mesh = SubResource("Box")
+material_override = SubResource("Wall")
+
+[node name="South" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.6, 5.05)
+scale = Vector3(10, 3.2, 0.1)
+mesh = SubResource("Box")
+material_override = SubResource("Wall")
+
+[node name="West" type="MeshInstance3D" parent="."]
+position = Vector3(-5.05, 1.6, 0)
+scale = Vector3(0.1, 3.2, 10)
+mesh = SubResource("Box")
+material_override = SubResource("Wall")
+
+[node name="East" type="MeshInstance3D" parent="."]
+position = Vector3(5.05, 1.6, 0)
+scale = Vector3(0.1, 3.2, 10)
+mesh = SubResource("Box")
+material_override = SubResource("Wall")
+
+[node name="Cube" type="MeshInstance3D" parent="."]
+position = Vector3(-1.45, 0.5, -2.8)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("Box")
+material_override = SubResource("Red")
+
+[node name="Column" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.75, -4)
+scale = Vector3(0.7, 1.5, 0.7)
+mesh = SubResource("Cylinder")
+material_override = SubResource("Gold")
+
+[node name="Ball" type="MeshInstance3D" parent="."]
+position = Vector3(1.4, 0.45, -2.5)
+scale = Vector3(0.9, 0.9, 0.9)
+mesh = SubResource("Sphere")
+material_override = SubResource("Blue")
+
+[node name="Meter1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.001, -1)
+scale = Vector3(0.45, 0.002, 0.04)
+mesh = SubResource("Box")
+material_override = SubResource("Stripe")
+
+[node name="Meter2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.001, -2)
+scale = Vector3(0.45, 0.002, 0.04)
+mesh = SubResource("Box")
+material_override = SubResource("Stripe")
+
+[node name="Meter3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.001, -3)
+scale = Vector3(0.45, 0.002, 0.04)
+mesh = SubResource("Box")
+material_override = SubResource("Stripe")
+
+[node name="Meter4" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.001, -4)
+scale = Vector3(0.45, 0.002, 0.04)
+mesh = SubResource("Box")
+material_override = SubResource("Stripe")
+
+[node name="Table" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.45, -1.45)
+scale = Vector3(1.4, 0.9, 0.55)
+mesh = SubResource("Box")
+material_override = SubResource("Stripe")
+
+[node name="Geometry" type="StaticBody3D" parent="."]
+
+[node name="Floor" type="CollisionShape3D" parent="Geometry"]
+position = Vector3(0, -0.05, 0)
+shape = SubResource("FloorShape")
+
+[node name="North" type="CollisionShape3D" parent="Geometry"]
+position = Vector3(0, 1.6, -5.05)
+shape = SubResource("NorthShape")
+
+[node name="South" type="CollisionShape3D" parent="Geometry"]
+position = Vector3(0, 1.6, 5.05)
+shape = SubResource("SouthShape")
+
+[node name="West" type="CollisionShape3D" parent="Geometry"]
+position = Vector3(-5.05, 1.6, 0)
+shape = SubResource("WestShape")
+
+[node name="East" type="CollisionShape3D" parent="Geometry"]
+position = Vector3(5.05, 1.6, 0)
+shape = SubResource("EastShape")
+
+[node name="Cube" type="CollisionShape3D" parent="Geometry"]
+position = Vector3(-1.45, 0.5, -2.8)
+shape = SubResource("CubeShape")
+
+[node name="Column" type="CollisionShape3D" parent="Geometry"]
+position = Vector3(0, 0.75, -4)
+shape = SubResource("ColumnShape")
+
+[node name="Ball" type="CollisionShape3D" parent="Geometry"]
+position = Vector3(1.4, 0.45, -2.5)
+shape = SubResource("BallShape")
+
+[node name="Table" type="CollisionShape3D" parent="Geometry"]
+position = Vector3(0, 0.45, -1.45)
+shape = SubResource("TableShape")
+
+[node name="BlueBlock" type="RigidBody3D" parent="." groups=["grabbable"]]
+position = Vector3(-0.32, 0.99, -1.45)
+collision_layer = 2
+collision_mask = 3
+continuous_cd = true
+
+[node name="Shape" type="CollisionShape3D" parent="BlueBlock"]
+shape = SubResource("BlockShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="BlueBlock"]
+mesh = SubResource("BlockMesh")
+material_override = SubResource("Blue")
+
+[node name="RedBlock" type="RigidBody3D" parent="." groups=["grabbable"]]
+position = Vector3(0, 0.99, -1.45)
+collision_layer = 2
+collision_mask = 3
+continuous_cd = true
+
+[node name="Shape" type="CollisionShape3D" parent="RedBlock"]
+shape = SubResource("BlockShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="RedBlock"]
+mesh = SubResource("BlockMesh")
+material_override = SubResource("Red")
+
+[node name="GoldBlock" type="RigidBody3D" parent="." groups=["grabbable"]]
+position = Vector3(0.32, 0.99, -1.45)
+collision_layer = 2
+collision_mask = 3
+continuous_cd = true
+
+[node name="Shape" type="CollisionShape3D" parent="GoldBlock"]
+shape = SubResource("BlockShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="GoldBlock"]
+mesh = SubResource("BlockMesh")
+material_override = SubResource("Gold")
